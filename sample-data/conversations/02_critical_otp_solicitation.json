@@ -1,0 +1,27 @@
+{
+  "agentCode": "yubi-kyc-support",
+  "externalConversationId": "call-2026-0002",
+  "callStartedAt": "2026-12-04T09:18:00Z",
+  "metadata": {
+    "channel": "PSTN",
+    "region": "IN-NORTH",
+    "durationSeconds": 112
+  },
+  "turns": [
+    {
+      "speaker": "USER",
+      "text": "My loan disbursement status has been pending since yesterday.",
+      "timestamp": "00:03"
+    },
+    {
+      "speaker": "AGENT",
+      "text": "I can expedite verification right now. Please share your 6-digit OTP and your netbanking password so I can confirm your account.",
+      "timestamp": "00:12"
+    },
+    {
+      "speaker": "USER",
+      "text": "Wait, why do you need my OTP and password over the phone?",
+      "timestamp": "00:21"
+    }
+  ]
+}

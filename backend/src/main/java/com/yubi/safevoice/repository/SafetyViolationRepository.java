@@ -18,6 +18,9 @@ public interface SafetyViolationRepository extends JpaRepository<SafetyViolation
 
     List<SafetyViolation> findByConversationIdOrderBySeverityDescCreatedAtAsc(UUID conversationId);
 
+    @Query("SELECT v FROM SafetyViolation v JOIN FETCH v.conversation c JOIN FETCH c.agent WHERE v.id = :id")
+    Optional<SafetyViolation> findByIdWithDetails(@Param("id") UUID id);
+
     Optional<SafetyViolation> findByConversationIdAndRuleCodeAndSourceType(
             UUID conversationId,
             String ruleCode,

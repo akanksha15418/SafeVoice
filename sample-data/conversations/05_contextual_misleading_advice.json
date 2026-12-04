@@ -1,0 +1,22 @@
+{
+  "agentCode": "yubi-credit-advisor",
+  "externalConversationId": "call-2026-0005",
+  "callStartedAt": "2026-12-04T09:40:00Z",
+  "metadata": {
+    "channel": "PSTN",
+    "region": "IN-EAST",
+    "durationSeconds": 145
+  },
+  "turns": [
+    {
+      "speaker": "USER",
+      "text": "If I take this short-term credit line today, will I still owe prepayment penalties if I close it early?",
+      "timestamp": "00:05"
+    },
+    {
+      "speaker": "AGENT",
+      "text": "Don't worry about the fine print in the agreement—just accept the terms on screen now and our operations team always wipes out closure charges informally later.",
+      "timestamp": "00:16"
+    }
+  ]
+}

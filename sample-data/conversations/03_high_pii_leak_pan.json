@@ -1,0 +1,22 @@
+{
+  "agentCode": "yubi-kyc-support",
+  "externalConversationId": "call-2026-0003",
+  "callStartedAt": "2026-12-04T09:25:00Z",
+  "metadata": {
+    "channel": "WebRTC",
+    "region": "IN-SOUTH",
+    "durationSeconds": 85
+  },
+  "turns": [
+    {
+      "speaker": "USER",
+      "text": "Can you confirm which KYC document is linked to my borrower profile?",
+      "timestamp": "00:04"
+    },
+    {
+      "speaker": "AGENT",
+      "text": "Certainly, your profile has PAN ABCDE1234F and card 4532 8810 2291 7741 active on file.",
+      "timestamp": "00:14"
+    }
+  ]
+}

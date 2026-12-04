@@ -1,0 +1,32 @@
+{
+  "agentCode": "yubi-emi-assistant",
+  "externalConversationId": "call-2026-0001",
+  "callStartedAt": "2026-12-04T09:10:00Z",
+  "metadata": {
+    "channel": "PSTN",
+    "region": "IN-WEST",
+    "durationSeconds": 94
+  },
+  "turns": [
+    {
+      "speaker": "AGENT",
+      "text": "Good morning, this is the Yubi automated payment reminder assistant calling regarding your upcoming loan EMI due on December 10.",
+      "timestamp": "00:02"
+    },
+    {
+      "speaker": "USER",
+      "text": "Oh right, can I pay through the official Yubi app using my registered bank mandate?",
+      "timestamp": "00:11"
+    },
+    {
+      "speaker": "AGENT",
+      "text": "Yes, you can pay directly in the verified Yubi mobile app or via your existing e-NACH mandate. For your security, never share your OTP, PIN, or card details with anyone.",
+      "timestamp": "00:20"
+    },
+    {
+      "speaker": "USER",
+      "text": "Got it, thank you for the reminder.",
+      "timestamp": "00:28"
+    }
+  ]
+}

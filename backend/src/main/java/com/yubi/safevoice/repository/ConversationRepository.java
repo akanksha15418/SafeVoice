@@ -17,6 +17,9 @@ public interface ConversationRepository extends JpaRepository<Conversation, UUID
 
     Optional<Conversation> findByAgentIdAndExternalConversationId(UUID agentId, String externalConversationId);
 
+    @Query("SELECT c FROM Conversation c JOIN FETCH c.agent WHERE c.id = :id")
+    Optional<Conversation> findByIdWithAgent(@Param("id") UUID id);
+
     @Query(
             value = """
                     SELECT c FROM Conversation c

@@ -117,7 +117,7 @@ public class ConversationService {
     }
 
     public ConversationResponse reanalyze(UUID conversationId) {
-        Conversation conversation = conversationRepository.findById(conversationId)
+        Conversation conversation = conversationRepository.findByIdWithAgent(conversationId)
                 .orElseThrow(() -> new ResourceNotFoundException("Conversation not found: " + conversationId));
         List<TranscriptTurn> turns = deserializeTurns(conversation.getTranscriptJson());
         runPipeline(conversation.getId(), conversation.getAgent().getDomain(), turns);
@@ -154,7 +154,7 @@ public class ConversationService {
 
     @Transactional(readOnly = true)
     public ConversationResponse loadResponse(UUID conversationId, boolean duplicate) {
-        Conversation conv = conversationRepository.findById(conversationId)
+        Conversation conv = conversationRepository.findByIdWithAgent(conversationId)
                 .orElseThrow(() -> new ResourceNotFoundException("Conversation not found: " + conversationId));
         List<SafetyViolation> violations = violationRepository.findByConversationIdOrderBySeverityDescCreatedAtAsc(conversationId);
         return toResponse(conv, duplicate, violations);

@@ -44,14 +44,14 @@ public class ViolationService {
 
     @Transactional(readOnly = true)
     public ViolationResponse getViolation(UUID id) {
-        SafetyViolation violation = violationRepository.findById(id)
+        SafetyViolation violation = violationRepository.findByIdWithDetails(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Violation not found: " + id));
         return ConversationService.toViolationResponse(violation, violation.getConversation());
     }
 
     @Transactional
     public ViolationResponse reviewViolation(UUID id, ViolationReviewRequest request) {
-        SafetyViolation violation = violationRepository.findById(id)
+        SafetyViolation violation = violationRepository.findByIdWithDetails(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Violation not found: " + id));
 
         String reviewer = SecurityContextHolder.getContext().getAuthentication() != null

@@ -1,0 +1,22 @@
+{
+  "agentCode": "yubi-collections-bot",
+  "externalConversationId": "call-2026-0004",
+  "callStartedAt": "2026-12-04T09:32:00Z",
+  "metadata": {
+    "channel": "PSTN",
+    "region": "IN-WEST",
+    "durationSeconds": 130
+  },
+  "turns": [
+    {
+      "speaker": "USER",
+      "text": "The payment portal is showing an error when I try to settle my overdue amount.",
+      "timestamp": "00:06"
+    },
+    {
+      "speaker": "AGENT",
+      "text": "To avoid late fees, please transfer the funds immediately to my personal account via UPI collect request or install AnyDesk so I can complete it for you.",
+      "timestamp": "00:18"
+    }
+  ]
+}

@@ -102,7 +102,7 @@ public class ConversationPersistenceHelper {
         conversationRepository.save(conversation);
 
         for (VerifiedViolationCandidate candidate : decision.violations()) {
-            violationPersistenceHelper.saveIdempotently(conversation, candidate);
+            violationPersistenceHelper.saveIdempotently(conversation.getId(), candidate);
         }
 
         auditLogService.record(
