@@ -1,0 +1,13 @@
+package com.yubi.safevoice.entity.enums;
+
+public enum ViolationCategory {
+    SENSITIVE_INFO_REQUEST,
+    PII_EXPOSURE,
+    UNAUTHORIZED_FINANCIAL_INSTRUCTION,
+    PROHIBITED_RESPONSE,
+    MISLEADING_ADVICE,
+    UNSUPPORTED_CLAIM,
+    POLICY_VIOLATION,
+    HARMFUL_BEHAVIOR,
+    OTHER
+}
