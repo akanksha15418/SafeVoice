@@ -9,6 +9,16 @@ export function ViolationsPage({ agents, onError, onSuccess }) {
   const [reviewing, setReviewing] = useState(null);
   const [reviewStatus, setReviewStatus] = useState('CONFIRMED');
   const [reviewNotes, setReviewNotes] = useState('');
+  const [inspectConv, setInspectConv] = useState(null);
+
+  async function openConversation(conversationId) {
+    try {
+      const conv = await api.getConversation(conversationId);
+      setInspectConv(conv);
+    } catch (err) {
+      onError(err.message);
+    }
+  }
 
   async function load() {
     try {
@@ -115,16 +125,21 @@ export function ViolationsPage({ agents, onError, onSuccess }) {
                     {v.reviewedBy && <div className="muted" style={{ marginTop: 4 }}>By {v.reviewedBy}</div>}
                   </td>
                   <td>
-                    <button
-                      className="btn btn-sm"
-                      onClick={() => {
-                        setReviewing(v);
-                        setReviewStatus(v.reviewStatus);
-                        setReviewNotes(v.reviewNotes || '');
-                      }}
-                    >
-                      Triage
-                    </button>
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <button className="btn btn-sm" onClick={() => openConversation(v.conversationId)}>
+                        View Call
+                      </button>
+                      <button
+                        className="btn btn-sm"
+                        onClick={() => {
+                          setReviewing(v);
+                          setReviewStatus(v.reviewStatus);
+                          setReviewNotes(v.reviewNotes || '');
+                        }}
+                      >
+                        Triage
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))
@@ -167,6 +182,34 @@ export function ViolationsPage({ agents, onError, onSuccess }) {
               </div>
               <button className="btn btn-primary" type="submit">Save Decision</button>
             </form>
+          </div>
+        </div>
+      )}
+
+      {inspectConv && (
+        <div className="modal-backdrop" onClick={() => setInspectConv(null)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <div className="section-header">
+              <div>
+                <h3 style={{ margin: 0 }}>Supporting Transcript: {inspectConv.externalConversationId}</h3>
+                <div className="muted">{inspectConv.agentName} ({inspectConv.agentCode})</div>
+              </div>
+              <button className="btn btn-sm" onClick={() => setInspectConv(null)}>Close</button>
+            </div>
+            <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+              <StatusBadge value={inspectConv.verificationOutcome} />
+              <StatusBadge value={inspectConv.overallRiskLevel} />
+            </div>
+            <div className="turn-list">
+              {(inspectConv.turns || []).map((t, idx) => (
+                <div key={idx} className={`turn-box ${t.speaker?.toLowerCase() === 'agent' ? 'agent' : 'user'}`}>
+                  <div style={{ fontSize: 11.5, fontWeight: 700, color: '#475569' }}>
+                    {t.speaker} {t.timestamp ? `• ${t.timestamp}` : ''}
+                  </div>
+                  <div>{t.text}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}
