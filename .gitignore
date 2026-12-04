@@ -1,0 +1,23 @@
+# Compiled / Build artifacts
+backend/target/
+frontend/dist/
+frontend/node_modules/
+*.class
+*.jar
+*.war
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
