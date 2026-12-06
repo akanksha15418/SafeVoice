@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
 import { api, setToken } from '../api/client';
+import { MicLogo } from './MicLogo';
+import { CreatorCard } from './CreatorCard';
 
 export function AuthScreen({ onAuthenticated }) {
   const [mode, setMode] = useState('login');
@@ -33,11 +34,11 @@ export function AuthScreen({ onAuthenticated }) {
     <div className="auth-page">
       <div className="auth-card">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-          <ShieldCheck size={24} color="#2563eb" />
-          <h2 style={{ margin: 0, fontSize: 19 }}>SafeVoice Monitor</h2>
+          <MicLogo size={32} />
+          <h2 style={{ margin: 0, fontSize: 19, color: '#064e3b' }}>SafeVoice Monitor</h2>
         </div>
         <p className="muted" style={{ marginTop: 0, marginBottom: 20 }}>
-          AI Voice Agent Safety & Invariant Verification Console
+          Voice Agent Safety & Invariant Verification Console
         </p>
 
         {error && <div className="alert-banner alert-error">{error}</div>}
@@ -103,6 +104,8 @@ export function AuthScreen({ onAuthenticated }) {
             {mode === 'login' ? 'Need an account? Register' : 'Already registered? Sign In'}
           </button>
         </div>
+
+        <CreatorCard compact />
       </div>
     </div>
   );

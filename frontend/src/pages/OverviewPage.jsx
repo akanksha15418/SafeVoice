@@ -13,6 +13,7 @@ import {
   Legend
 } from 'recharts';
 import { StatusBadge } from '../components/StatusBadge';
+import { CreatorCard } from '../components/CreatorCard';
 import { api } from '../api/client';
 
 const SEVERITY_COLORS = {
@@ -43,6 +44,8 @@ export function OverviewPage({ summary, onRefresh, onError }) {
 
   return (
     <div>
+      <CreatorCard />
+
       <div className="kpi-grid">
         <div className="card">
           <div className="kpi-label">Total Received</div>
@@ -111,9 +114,9 @@ export function OverviewPage({ summary, onRefresh, onError }) {
                   <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                   <Tooltip />
                   <Legend />
-                  <Line type="monotone" dataKey="totalConversations" name="Total" stroke="#2563eb" strokeWidth={2} />
+                  <Line type="monotone" dataKey="totalConversations" name="Total" stroke="#0d9488" strokeWidth={2} />
                   <Line type="monotone" dataKey="flaggedConversations" name="Flagged" stroke="#b91c1c" strokeWidth={2} />
-                  <Line type="monotone" dataKey="safeConversations" name="Safe" stroke="#15803d" strokeWidth={2} />
+                  <Line type="monotone" dataKey="safeConversations" name="Safe" stroke="#16a34a" strokeWidth={2} />
                 </LineChart>
               </ResponsiveContainer>
             ) : (

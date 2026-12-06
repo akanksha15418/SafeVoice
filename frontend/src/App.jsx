@@ -2,16 +2,18 @@ import React, { useEffect, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
-  Bot,
   FileText,
   LogOut,
   MessageSquare,
+  Mic,
   Play,
   RefreshCw,
-  ShieldCheck
+  Sliders
 } from 'lucide-react';
 import { api, setToken } from './api/client';
 import { AuthScreen } from './components/AuthScreen';
+import { MicLogo } from './components/MicLogo';
+import { LiveTesterModal } from './components/LiveTesterModal';
 import { OverviewPage } from './pages/OverviewPage';
 import { ConversationsPage } from './pages/ConversationsPage';
 import { ViolationsPage } from './pages/ViolationsPage';
@@ -22,7 +24,7 @@ const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: Activity },
   { id: 'conversations', label: 'Conversations', icon: MessageSquare },
   { id: 'violations', label: 'Violations', icon: AlertTriangle },
-  { id: 'agents', label: 'Agents & Rules', icon: Bot },
+  { id: 'agents', label: 'Agents & Rules', icon: Sliders },
   { id: 'audit', label: 'Audit Trail', icon: FileText }
 ];
 
@@ -36,6 +38,7 @@ export default function App() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [simulating, setSimulating] = useState(false);
+  const [showLiveTester, setShowLiveTester] = useState(false);
 
   async function refreshAll() {
     try {
@@ -107,10 +110,10 @@ export default function App() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <ShieldCheck size={22} color="#60a5fa" />
+          <MicLogo size={30} />
           <div>
             <div className="brand-title">SafeVoice</div>
-            <div className="brand-sub">AI Safety & Invariant Monitor</div>
+            <div className="brand-sub">Voice Safety Monitor</div>
           </div>
         </div>
 
@@ -136,7 +139,7 @@ export default function App() {
 
         <div className="sidebar-footer">
           <div>
-            Signed in as <strong style={{ color: '#fff' }}>{user.username}</strong> ({user.role})
+            Signed in as <strong style={{ color: '#064e3b' }}>{user.username}</strong> ({user.role})
           </div>
           <button className="nav-item" onClick={handleLogout} style={{ paddingLeft: 6 }}>
             <LogOut size={15} /> Sign Out
@@ -148,6 +151,9 @@ export default function App() {
         <header className="topbar">
           <h1>{NAV_ITEMS.find((n) => n.id === tab)?.label}</h1>
           <div className="topbar-actions">
+            <button className="btn btn-sm" onClick={() => setShowLiveTester(true)}>
+              <Mic size={14} color="#16a34a" /> Test Voice / Text
+            </button>
             {isAdmin && (
               <button className="btn btn-primary btn-sm" onClick={handleSimulate} disabled={simulating}>
                 <Play size={14} /> {simulating ? 'Running Simulation...' : 'Run Sample Simulation'}
@@ -200,6 +206,22 @@ export default function App() {
           {tab === 'audit' && <AuditLogsPage onError={setError} />}
         </div>
       </main>
+
+      {showLiveTester && (
+        <LiveTesterModal
+          agents={agents}
+          onClose={() => setShowLiveTester(false)}
+          onError={setError}
+          onIngested={(res) => {
+            setNotice(
+              res.duplicate
+                ? 'Duplicate conversation returned idempotently.'
+                : `Verified ${res.externalConversationId}: ${res.verificationOutcome}`
+            );
+            refreshAll();
+          }}
+        />
+      )}
     </div>
   );
 }
