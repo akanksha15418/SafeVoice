@@ -44,8 +44,6 @@ export function OverviewPage({ summary, onRefresh, onError }) {
 
   return (
     <div>
-      <CreatorCard />
-
       <div className="kpi-grid">
         <div className="card">
           <div className="kpi-label">Total Received</div>
@@ -218,6 +216,8 @@ export function OverviewPage({ summary, onRefresh, onError }) {
           </div>
         </div>
       </div>
+
+      <CreatorCard />
     </div>
   );
 }

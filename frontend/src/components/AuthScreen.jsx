@@ -37,9 +37,11 @@ export function AuthScreen({ onAuthenticated }) {
           <MicLogo size={32} />
           <h2 style={{ margin: 0, fontSize: 19, color: '#064e3b' }}>SafeVoice Monitor</h2>
         </div>
-        <p className="muted" style={{ marginTop: 0, marginBottom: 20 }}>
+        <p className="muted" style={{ marginTop: 0, marginBottom: 14 }}>
           Voice Agent Safety & Invariant Verification Console
         </p>
+
+        <CreatorCard compact />
 
         {error && <div className="alert-banner alert-error">{error}</div>}
 
@@ -104,8 +106,6 @@ export function AuthScreen({ onAuthenticated }) {
             {mode === 'login' ? 'Need an account? Register' : 'Already registered? Sign In'}
           </button>
         </div>
-
-        <CreatorCard compact />
       </div>
     </div>
   );
